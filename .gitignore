@@ -1,0 +1,7 @@
+
+__pycache__/
+.venv/
+venv/
+key.key
+registro_demo.txt
+lab_files/
