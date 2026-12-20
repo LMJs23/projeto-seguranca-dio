@@ -1,33 +1,27 @@
-# Projeto de Segurança Ofensiva e Defesa com Python
+# DIO Agent Mentor — Análise de Vulnerabilidades (DIO)
 
-Projeto prático desenvolvido para o desafio da DIO com simulações educacionais de **Ransomware** e **Keylogger** em Python, além da documentação de estratégias de **prevenção e defesa** em ambiente controlado.
+Especialização do **DIO Agent** para atuar como mentor defensivo de cibersegurança, priorizando contexto, avaliação de impacto, probabilidade e severidade e orientação de correção em vez de respostas diretas sem critério.
 
-> ⚠️ **Aviso Educacional:** Este projeto tem fins **exclusivamente educacionais e de estudo em segurança da informação**. Os scripts devem ser executados apenas em ambiente controlado, máquinas virtuais (VMs) ou pastas de teste isoladas.
+## Por que essa especialização
+Em vez de despejar comandos ou trechos prontos sem entender o cenário, o agente conduz uma triagem defensiva (AppSec e SecOps), valida o escopo de laboratório e ajuda a corrigir falhas com segurança.
 
----
+## Arquivos criados e alterados
+- `skills/vulnerability-analysis/SKILL.md` — Roteiro da skill com frontmatter (`name` e `description`) e regras defensivas.
+- `skills/vulnerability-analysis/README.md` — Documentação da skill para leitura humana.
+- `agent/knowledge/security-basics.md` — Fundamentos (vulnerabilidade, ameaça, risco, tríade CID/CIA e boas práticas).
+- `agent/persona.md` — Ajustes de postura para perguntar contexto antes de agir.
+- `AGENTS.md` — Registro da skill na tabela de skills do agente.
+- `app.py` — Exemplo de laboratório com consulta parametrizada (`?`) para mitigação de SQL Injection.
 
-## 📌 Visão Geral e Simulações
+## Como rodar no harness (Hermes)
+1. Abra o terminal na raiz do repositório (`projeto-seguranca-dio`).
+2. Execute o Hermes conforme a documentação do repositório base para que ele carregue `AGENTS.md`, `agent/persona.md`, `agent/knowledge/security-basics.md` e `skills/vulnerability-analysis/SKILL.md`.
 
-* **Ransomware Simulado (`ransomware_sim.py`):** Simula a geração e o uso de chave simétrica (`Fernet`), criptografia e descriptografia de arquivos de teste isolados e exibição de mensagem de resgate simulada.
-* **Keylogger Simulado (`keylogger_demo.py`):** Simula a captura de teclas em arquivo `.txt`, conceitos de furtividade/execução discreta e envio automatizado por e-mail (`smtplib`) utilizando variáveis de ambiente (sem credenciais reais expostas no código).
+## Melhoria escolhida
+Padronização da triagem em **Impacto**, **Probabilidade** e **Severidade** para comparar cenários de laboratório, aliada ao exemplo de consulta parametrizada em `app.py`.
 
----
-
-## 📂 Estrutura do Repositório
-
-* `ransomware_sim.py` — Script de simulação de ransomware em ambiente de teste.
-* `keylogger_demo.py` — Script de simulação de keylogger com log em `.txt` e envio por e-mail.
-* `requirements.txt` — Dependências do projeto (`cryptography`, `pynput`).
-* `.gitignore` — Arquivos e pastas ignorados no controle de versão.
-* `images/` *(opcional)* — Capturas de tela dos testes em ambiente controlado.
-
----
-
-## ▶️ Como Executar em Ambiente Controlado
-
-```bash
-git clone [https://github.com/LMJs23/projeto-seguranca-dio.git](https://github.com/LMJs23/projeto-seguranca-dio.git)
-cd projeto-seguranca-dio
-python -m venv .venv
-source .venv/bin/activate # No Windows: .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+## Evidências e testes (prints)
+Adicione aqui as capturas de tela dos seus testes em ambiente controlado:
+- Análise do `app.py` vulnerável (SQL Injection, explicação defensiva, MITRE ATT&CK e correção).
+- Nova varredura após parametrizar a consulta (confirmando mitigação).
+- Conversa de contexto (ex.: servidor Ubuntu de laboratório exposto) mostrando o agente perguntando antes de sugerir comandos.
